@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trabalhe na Shineray Moto Fácil - Eunápolis</title>
+
+  <!-- Meta Pixel (sem PageView automático) -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];
+      t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '853034203753583');
+  </script>
+
+  <style>
+    :root{
+      --brand:#d90404;
+      --brand-dark:#b60303;
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --text:#111111;
+      --muted:#6b7280;
+      --green:#16a34a;
+      --green-dark:#15803d;
+      --ink:#111827;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:24px 12px;
+      background:radial-gradient(circle at top,#ffe5e5 0,#f7f7f8 40%,#e5e7eb 100%);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+    }
+    .quiz-shell{
+      width:100%;
+      max-width:780px;
+      background:var(--card);
+      border-radius:20px;
+      box-shadow:0 18px 40px rgba(0,0,0,.12);
+      padding:20px 18px 22px;
+    }
+    @media(min-width:768px){
+      .quiz-shell{padding:26px 32px 28px;}
+    }
+
+    .quiz-header{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+    }
+    .logo-badge{
+      width:56px;height:56px;
+      border-radius:18px;
+      background:#111;
+      display:grid;
+      place-items:center;
+      box-shadow:0 8px 22px rgba(0,0,0,.25);
+    }
+    .logo-badge img{
+      max-width:80%;
+      max-height:80%;
+      object-fit:contain;
+    }
+    .quiz-title{
+      font-size:20px;
+      font-weight:800;
+      text-align:center;
+      color:var(--brand-dark);
+    }
+    .quiz-sub{
+      font-size:13px;
+      text-align:center;
+      color:var(--muted);
+      max-width:520px;
+    }
+
+    .progress-wrap{margin-top:8px;width:100%;}
+    .progress-bar{
+      width:100%;
+      height:8px;
+      border-radius:999px;
+      background:#e5e7eb;
+      overflow:hidden;
+    }
+    .progress-fill{
+      height:100%;
+      width:0;
+      border-radius:999px;
+      background:linear-gradient(90deg,#22c55e,#16a34a);
+      transition:width .3s ease;
+    }
+    .progress-label{
+      margin-top:4px;
+      font-size:11px;
+      text-align:center;
+      color:#4b5563;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-weight:600;
+    }
+
+    .quiz-main{margin-top:18px;}
+    .pill-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:#e0f2fe;
+      color:#0f172a;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+    .pill-tag span{font-size:13px;}
+    .question-title{
+      font-size:22px;
+      font-weight:800;
+      line-height:1.25;
+      margin-bottom:8px;
+      text-align:center;
+    }
+    .question-desc{
+      font-size:14px;
+      color:#4b5563;
+      text-align:center;
+      max-width:640px;
+      margin:0 auto 16px;
+    }
+
+    .options{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:8px;
+    }
+    .option-btn{
+      border:0;
+      width:100%;
+      text-align:left;
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:15px;
+      font-weight:600;
+      color:#ffffff;
+      background:var(--green);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:8px;
+      box-shadow:0 6px 18px rgba(22,163,74,.35);
+      transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+    }
+    .option-btn span.emoji{font-size:18px;}
+    .option-btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 24px rgba(22,163,74,.4);
+      background:var(--green-dark);
+    }
+
+    .input-wrap{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+      max-width:640px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .text-input{
+      width:100%;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:15px;
+      outline:none;
+      transition:border .12s ease, box-shadow .12s ease;
+      background:#fff;
+    }
+    .text-input:focus{
+      border-color:#c7d2fe;
+      box-shadow:0 0 0 4px rgba(99,102,241,.12);
+    }
+    .primary-cta{
+      border:0;
+      width:100%;
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:15px;
+      font-weight:800;
+      color:#ffffff;
+      background:var(--green);
+      cursor:pointer;
+      box-shadow:0 10px 26px rgba(22,163,74,.28);
+      transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+    .primary-cta:hover{
+      transform:translateY(-1px);
+      box-shadow:0 14px 34px rgba(22,163,74,.34);
+      background:var(--green-dark);
+    }
+
+    .small-hint{
+      margin-top:10px;
+      font-size:12px;
+      color:#6b7280;
+      text-align:center;
+    }
+
+    .result-box{
+      display:none;
+      margin-top:16px;
+      padding:16px 14px 18px;
+      border-radius:16px;
+      background:#fef2f2;
+      border:1px solid #fecaca;
+    }
+    .result-title{
+      font-size:18px;
+      font-weight:800;
+      color:var(--brand-dark);
+      margin-bottom:4px;
+    }
+    .result-text{
+      font-size:14px;
+      color:#374151;
+      margin-bottom:10px;
+    }
+    .result-extra{
+      font-size:12px;
+      color:#6b7280;
+      margin-bottom:10px;
+    }
+
+    .ad-preview{
+      margin:12px auto 10px;
+      max-width:360px;
+      background:#fff;
+      border-radius:16px;
+      border:1px solid #e5e7eb;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+    .ad-preview img{
+      width:100%;
+      display:block;
+      object-fit:cover;
+    }
+    .ad-caption{
+      padding:10px 12px;
+      font-size:12px;
+      color:#4b5563;
+    }
+
+    .summary{
+      margin-top:10px;
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:12px;
+    }
+    .summary h4{
+      margin:0 0 8px;
+      font-size:13px;
+      color:var(--ink);
+    }
+    .summary ul{
+      margin:0;
+      padding-left:18px;
+      color:#374151;
+      font-size:13px;
+      line-height:1.4;
+    }
+    .summary li{margin:4px 0;}
+
+    .warn{
+      background:#fffbeb;
+      border:1px solid #fde68a;
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:12px;
+      color:#92400e;
+      margin-top:10px;
+    }
+
+    .email-actions{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .email-btn{
+      border:0;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:#22c55e;
+      color:#ffffff;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+    }
+    .secondary-btn{
+      border:0;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:#f3f4f6;
+      color:#111827;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+    }
+
+    .ig-card{
+      margin-top:12px;
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .ig-title{
+      font-size:13px;
+      font-weight:800;
+      color:#111827;
+    }
+    .ig-sub{
+      font-size:12px;
+      color:#6b7280;
+    }
+    .ig-btn{
+      border:0;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:#111827;
+      color:#ffffff;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+    }
+
+    .restart{
+      margin-top:12px;
+      font-size:11px;
+      text-align:center;
+      color:#9ca3af;
+      cursor:pointer;
+      text-decoration:underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<noscript>
+  <img height="1" width="1" style="display:none"
+       src="/anc.jpeg"/>
+</noscript>
+
+<div class="quiz-shell">
+  <div class="quiz-header">
+    <div class="logo-badge">
+      <img src="logo.png" alt="Shineray Moto Fácil">
+    </div>
+    <div class="quiz-title">Trabalhe com a Shineray Moto Fácil (Eunápolis)</div>
+    <div class="quiz-sub">
+      Responda rapidinho (leva menos de 1 minuto). No final, você envia seu e-mail já prontinho pro RH.
+      <br><b>Vaga:</b> Consultor de Negócios • <b>Salário médio:</b> R$ 3.200,00
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Etapa 1 de 9</div>
+    </div>
+  </div>
+
+  <div class="quiz-main" id="quizMain"></div>
+
+  <div class="result-box" id="resultBox">
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-text" id="resultText"></div>
+    <div class="result-extra" id="resultExtra"></div>
+
+    <div class="ad-preview" id="adPreview" style="display:none;">
+      <img id="adImg" src="" alt="Anúncio da vaga">
+      <div class="ad-caption" id="adCaption"></div>
+    </div>
+
+    <div class="summary" id="summaryBox" style="display:none;">
+      <h4>Resumo do seu pré-cadastro</h4>
+      <ul id="summaryList"></ul>
+    </div>
+
+    <div class="warn" id="attachWarn" style="display:none;">
+      ⚠️ Importante: o botão “Enviar e-mail” abre seu app de e-mail com tudo preenchido, mas <b>não anexa arquivos automaticamente</b>.
+      Anexe seu currículo (PDF) manualmente antes de enviar.
+    </div>
+
+    <div class="email-actions" id="emailActions" style="display:none;">
+      <a class="email-btn" id="emailBtn" href="#" target="_blank">Enviar e-mail agora ✉️</a>
+      <button class="secondary-btn" id="copyBtn" type="button">Copiar texto do e-mail 📋</button>
+    </div>
+
+    <div class="ig-card" id="igCard" style="display:none;">
+      <div class="ig-title">Quer acompanhar novas oportunidades?</div>
+      <div class="ig-sub">Segue a gente no Instagram e fica por dentro das próximas vagas e novidades.</div>
+      <a class="ig-btn" id="igBtn" href="#" target="_blank">Seguir no Instagram 📲</a>
+    </div>
+
+    <div class="restart" id="restartBtn">Refazer cadastro</div>
+  </div>
+</div>
+
+<script>
+  // ===== CONFIG =====
+  const RECIPIENT_EMAIL = 'rh@motofacildobrasil.com.br';
+  const JOB_TITLE = 'Consultor de Negócios';
+  const JOB_CITY = 'Eunápolis';
+  const SALARY = 'R$ 3.200,00';
+
+  // Coloque o arquivo do anúncio na pasta raiz com este nome:
+  const AD_IMAGE_FILE = 'anc.jpeg';
+
+  // Troque pelo instagram correto:
+  const INSTAGRAM_URL = 'https://www.instagram.com/shineray.motofacil/';
+
+  // ===== BACKEND TRACK (mantido) =====
+  function sendBackendEvent(payload) {
+    try {
+      fetch('/api/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).catch(()=>{});
+    } catch (e) {}
+  }
+
+  // ===== ETAPAS (com filtro obrigatório de cidade) =====
+  const steps = [
+    {
+      key:'nome',
+      type:'input',
+      tag:'Cadastro',
+      title:'Qual seu nome completo?',
+      desc:'Sem apelidos… a gente deixa isso pro grupo da firma. 😄',
+      placeholder:'Ex: João da Silva',
+      validate:(v)=> v.trim().length >= 5,
+      error:'Digite seu nome completo.'
+    },
+    {
+      key:'telefone',
+      type:'input',
+      tag:'Contato',
+      title:'Seu WhatsApp (com DDD)',
+      desc:'Pra caso o RH precise falar com você rapidinho.',
+      placeholder:'Ex: 73 9 9999-9999',
+      validate:(v)=> v.replace(/\D/g,'').length >= 10,
+      error:'Digite um WhatsApp válido (com DDD).'
+    },
+    {
+      key:'cidade',
+      type:'options',
+      tag:'Local (Obrigatório)',
+      title:'Você reside em Eunápolis?',
+      desc:'Essa vaga é para Eunápolis. Precisamos filtrar isso aqui.',
+      options:[
+        {value:'sim', emoji:'📍', label:'Sim, moro em Eunápolis'},
+        {value:'nao', emoji:'🚫', label:'Não moro em Eunápolis'}
+      ],
+      onAnswer:(value)=>{
+        // ✅ Se NÃO mora, pula para "pretende_residir"
+        // ✅ Se mora, avança normal (para não travar)
+        if(value === 'nao'){
+          jumpToStep('pretende_residir');
+        } else {
+          next();
+        }
+      }
+    },
+    {
+      key:'pretende_residir',
+      type:'options',
+      tag:'Local (Obrigatório)',
+      title:'Você tem pretensão em residir em Eunápolis?',
+      desc:'Se a resposta for “não”, infelizmente não vai dar match com a vaga.',
+      options:[
+        {value:'sim', emoji:'✅', label:'Sim, tenho pretensão de residir em Eunápolis'},
+        {value:'nao', emoji:'❌', label:'Não, não pretendo morar em Eunápolis'}
+      ],
+      showIf:(ans)=> ans.cidade === 'nao',
+      onAnswer:(value)=>{
+        // ✅ CORREÇÃO: se "sim", avança; se "não", finaliza (isso evita travar)
+        if(value === 'nao'){
+          showIneligibleCity();
+        } else {
+          next();
+        }
+      }
+    },
+    {
+      key:'cnh',
+      type:'options',
+      tag:'Documento',
+      title:'Você possui CNH A/B?',
+      desc:'Pré-requisito do anúncio.',
+      options:[
+        {value:'sim', emoji:'🪪', label:'Sim, tenho CNH A/B'},
+        {value:'nao', emoji:'❌', label:'Ainda não tenho'}
+      ]
+    },
+    {
+      key:'vendas',
+      type:'options',
+      tag:'Vendas',
+      title:'Você tem técnica de vendas?',
+      desc:'Vale curso, experiência prática, metas, atendimento… conta tudo.',
+      options:[
+        {value:'experiencia', emoji:'🏆', label:'Sim, tenho experiência em vendas'},
+        {value:'curso', emoji:'📚', label:'Já fiz curso / treinamento de vendas'},
+        {value:'pouco', emoji:'🙂', label:'Tenho pouca experiência, mas quero aprender'}
+      ]
+    },
+    {
+      key:'superior',
+      type:'options',
+      tag:'Faculdade',
+      title:'Nível superior em andamento?',
+      desc:'Pré-requisito do anúncio.',
+      options:[
+        {value:'sim', emoji:'🎓', label:'Sim, estou cursando (em andamento)'},
+        {value:'nao', emoji:'❌', label:'Não estou cursando no momento'}
+      ]
+    },
+    {
+      key:'informatica',
+      type:'options',
+      tag:'Informática',
+      title:'Como está seu conhecimento em informática?',
+      desc:'Pré-requisito do anúncio (básico já ajuda, mas honestidade ajuda mais).',
+      options:[
+        {value:'basico', emoji:'🧠', label:'Básico (WhatsApp, e-mail, planilha simples)'},
+        {value:'intermediario', emoji:'💻', label:'Intermediário (planilhas, CRM, relatórios)'},
+        {value:'avancado', emoji:'⚙️', label:'Avançado (automação, dashboards, etc.)'}
+      ]
+    },
+    {
+      key:'observacao',
+      type:'input',
+      tag:'Extra',
+      title:'Quer deixar uma mensagem pro RH?',
+      desc:'Opcional, mas aqui você pode se vender (de forma legal).',
+      placeholder:'Ex: Tenho experiência com metas e atendimento, posso começar de imediato…',
+      optional:true
+    }
+  ];
+
+  const quizMain = document.getElementById('quizMain');
+  const progressFill  = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+
+  const resultBox   = document.getElementById('resultBox');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultText  = document.getElementById('resultText');
+  const resultExtra = document.getElementById('resultExtra');
+
+  const adPreview = document.getElementById('adPreview');
+  const adImg = document.getElementById('adImg');
+  const adCaption = document.getElementById('adCaption');
+
+  const summaryBox = document.getElementById('summaryBox');
+  const summaryList = document.getElementById('summaryList');
+
+  const attachWarn = document.getElementById('attachWarn');
+  const emailActions = document.getElementById('emailActions');
+  const emailBtn = document.getElementById('emailBtn');
+  const copyBtn  = document.getElementById('copyBtn');
+
+  const igCard = document.getElementById('igCard');
+  const igBtn = document.getElementById('igBtn');
+
+  const restartBtn  = document.getElementById('restartBtn');
+
+  let currentStepIndex = 0;
+  const answers = {};
+  let quizStartTracked = false;
+
+  function getVisibleSteps(){
+    return steps.filter(s => {
+      if(typeof s.showIf === 'function') return !!s.showIf(answers);
+      return true;
+    });
+  }
+
+  function setProgress(){
+    const visible = getVisibleSteps();
+    const total = visible.length;
+    const percent = (currentStepIndex / total) * 100;
+    progressFill.style.width = `${percent}%`;
+    progressLabel.textContent = `Etapa ${Math.min(currentStepIndex+1,total)} de ${total}`;
+  }
+
+  function currentStep(){
+    const visible = getVisibleSteps();
+    return visible[currentStepIndex];
+  }
+
+  function jumpToStep(key){
+    const visible = getVisibleSteps();
+    const idx = visible.findIndex(s => s.key === key);
+    if(idx >= 0){
+      currentStepIndex = idx;
+      renderStep();
+    }
+  }
+
+  function renderStep(){
+    const s = currentStep();
+    setProgress();
+
+    if(!quizStartTracked && currentStepIndex === 0){
+      quizStartTracked = true;
+      sendBackendEvent({ type: 'recrutamento_start' });
+    }
+
+    sendBackendEvent({
+      type: 'recrutamento_step_view',
+      step: currentStepIndex + 1,
+      questionKey: s.key
+    });
+
+    // INPUT
+    if(s.type === 'input'){
+      const isOptional = !!s.optional;
+      const existing = (answers[s.key] || '').toString();
+
+      quizMain.innerHTML = `
+        <div class="pill-tag">🧾 <span>${s.tag}</span></div>
+        <div class="question-title">${s.title}</div>
+        <div class="question-desc">${s.desc}</div>
+
+        <div class="input-wrap">
+          <input class="text-input" id="textInput" type="text" value="${escapeHtml(existing)}" placeholder="${escapeHtml(s.placeholder || '')}" />
+          <button class="primary-cta" id="nextBtn">Continuar ➜</button>
+        </div>
+
+        <div class="small-hint">${isOptional ? 'Pode deixar em branco e continuar.' : 'Preencha para continuar.'}</div>
+      `;
+
+      const nextBtn = document.getElementById('nextBtn');
+      const textInput = document.getElementById('textInput');
+
+      nextBtn.addEventListener('click', ()=>{
+        const v = (textInput.value || '').trim();
+        if(!isOptional){
+          if(s.validate && !s.validate(v)){
+            alert(s.error || 'Preencha corretamente.');
+            return;
+          }
+        }
+        answers[s.key] = v;
+
+        sendBackendEvent({
+          type: 'recrutamento_answer',
+          questionKey: s.key,
+          optionValue: v
+        });
+
+        if(typeof s.onAnswer === 'function'){
+          s.onAnswer(v);
+          if(resultBox.style.display === 'block') return;
+        }
+
+        next();
+      });
+
+      textInput.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter') nextBtn.click();
+      });
+
+      return;
+    }
+
+    // OPTIONS
+    quizMain.innerHTML = `
+      <div class="pill-tag">📋 <span>${s.tag}</span></div>
+      <div class="question-title">${s.title}</div>
+      <div class="question-desc">${s.desc}</div>
+      <div class="options">
+        ${s.options.map(opt=>`
+          <button class="option-btn" data-value="${opt.value}">
+            <span class="emoji">${opt.emoji}</span>
+            <span>${opt.label}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="small-hint">Toque em uma das opções para continuar.</div>
+    `;
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const value = btn.getAttribute('data-value');
+        answers[s.key] = value;
+
+        sendBackendEvent({
+          type: 'recrutamento_answer',
+          questionKey: s.key,
+          optionValue: value
+        });
+
+        if(typeof s.onAnswer === 'function'){
+          s.onAnswer(value);
+          if(resultBox.style.display === 'block') return;
+          return; // mantém o comportamento que já funcionava (onAnswer controla o avanço)
+        }
+
+        next();
+      });
+    });
+  }
+
+  function next(){
+    const visible = getVisibleSteps();
+    if(currentStepIndex < visible.length - 1){
+      currentStepIndex++;
+      renderStep();
+    } else {
+      showEligibleFlowResult();
+    }
+  }
+
+  function buildAdUrl(){
+    try{
+      const base = window.location.origin;
+      if(base && base.startsWith('http')) return `${base}/${AD_IMAGE_FILE}`;
+    }catch(e){}
+    return AD_IMAGE_FILE;
+  }
+
+  function buildEmailBody(){
+    const now = new Date().toLocaleString('pt-BR');
+    const adUrl = buildAdUrl();
+
+    const map = {
+      experiencia: 'Tenho experiência em vendas',
+      curso: 'Já fiz curso/treinamento de vendas',
+      pouco: 'Tenho pouca experiência, mas quero aprender',
+      sim: 'Sim',
+      nao: 'Não',
+      basico: 'Básico',
+      intermediario: 'Intermediário',
+      avancado: 'Avançado'
+    };
+
+    const lines = [
+      `Olá, RH!`,
+      ``,
+      `Estou me candidatando à vaga de ${JOB_TITLE} (${JOB_CITY}).`,
+      ``,
+      `📌 Dados do candidato`,
+      `- Nome: ${answers.nome || '-'}`,
+      `- WhatsApp: ${answers.telefone || '-'}`,
+      `- Reside em Eunápolis: ${map[answers.cidade] || answers.cidade || '-'}`,
+      (answers.cidade === 'nao' ? `- Pretensão em residir em Eunápolis: ${map[answers.pretende_residir] || answers.pretende_residir || '-'}` : ''),
+      `- CNH A/B: ${map[answers.cnh] || answers.cnh || '-'}`,
+      `- Técnica de vendas: ${map[answers.vendas] || answers.vendas || '-'}`,
+      `- Nível superior em andamento: ${map[answers.superior] || answers.superior || '-'}`,
+      `- Informática: ${map[answers.informatica] || answers.informatica || '-'}`,
+      ``,
+      `📝 Observação: ${answers.observacao ? answers.observacao : '(não informou)'}`,
+      ``,
+      `📎 Currículo: (vou anexar neste e-mail)`,
+      ``,
+      `🖼️ Anúncio da vaga: ${adUrl}`,
+      ``,
+      `Enviado em: ${now}`
+    ].filter(Boolean);
+
+    return lines.join('\n');
+  }
+
+  function buildMailtoLink(){
+    const subject = `Candidatura - ${JOB_TITLE} (${JOB_CITY})`;
+    const body = buildEmailBody();
+    return `mailto:${encodeURIComponent(RECIPIENT_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function showEligibleFlowResult(){
+    progressFill.style.width = '100%';
+    progressLabel.textContent = 'Concluído';
+
+    sendBackendEvent({ type: 'recrutamento_complete' });
+
+    resultTitle.textContent = '✅ Pré-cadastro concluído!';
+    resultText.textContent  = 'Agora é só enviar o e-mail para o RH com suas informações.';
+    resultExtra.textContent = `Clique em “Enviar e-mail agora” para mandar para ${RECIPIENT_EMAIL}.`;
+
+    adPreview.style.display = 'block';
+    adImg.src = AD_IMAGE_FILE;
+    adCaption.innerHTML = `<b>Vaga:</b> ${JOB_TITLE} • <b>Salário médio:</b> ${SALARY} • <b>Local:</b> ${JOB_CITY}`;
+
+    summaryBox.style.display = 'block';
+    summaryList.innerHTML = '';
+
+    const items = [
+      ['Nome', answers.nome || '-'],
+      ['WhatsApp', answers.telefone || '-'],
+      ['Reside em Eunápolis', answers.cidade === 'sim' ? 'Sim' : 'Não'],
+      (answers.cidade === 'nao' ? ['Pretensão em residir em Eunápolis', answers.pretende_residir === 'sim' ? 'Sim' : 'Não'] : null),
+      ['CNH A/B', answers.cnh === 'sim' ? 'Sim' : 'Não'],
+      ['Técnica de vendas', prettySales(answers.vendas)],
+      ['Superior em andamento', answers.superior === 'sim' ? 'Sim' : 'Não'],
+      ['Informática', prettyInfo(answers.informatica)],
+      ['Observação', answers.observacao ? answers.observacao : '(não informou)']
+    ].filter(Boolean);
+
+    items.forEach(([k,v])=>{
+      const li = document.createElement('li');
+      li.textContent = `${k}: ${v}`;
+      summaryList.appendChild(li);
+    });
+
+    attachWarn.style.display = 'block';
+    emailActions.style.display = 'flex';
+    emailBtn.href = buildMailtoLink();
+
+    copyBtn.onclick = async ()=>{
+      const subject = `Candidatura - ${JOB_TITLE} (${JOB_CITY})`;
+      const body = buildEmailBody();
+      const full = `Para: ${RECIPIENT_EMAIL}\nAssunto: ${subject}\n\n${body}`;
+      try{
+        await navigator.clipboard.writeText(full);
+        copyBtn.textContent = 'Copiado! ✅';
+        setTimeout(()=> copyBtn.textContent = 'Copiar texto do e-mail 📋', 1600);
+      }catch(e){
+        alert('Não consegui copiar automaticamente. Selecione e copie manualmente.');
+      }
+    };
+
+    igCard.style.display = 'none';
+
+    quizMain.style.display = 'none';
+    resultBox.style.display = 'block';
+  }
+
+  function showIneligibleCity(){
+    progressFill.style.width = '100%';
+    progressLabel.textContent = 'Finalizado';
+
+    sendBackendEvent({
+      type: 'recrutamento_ineligible_city',
+      cidade: answers.cidade || null,
+      pretende_residir: answers.pretende_residir || null
+    });
+
+    resultTitle.textContent = '😕 Obrigado pelo interesse!';
+    resultText.textContent  = `No momento, essa vaga é exclusivamente para ${JOB_CITY}, e precisamos de candidatos que residam (ou tenham pretensão real de residir) na cidade.`;
+    resultExtra.textContent = 'Mas fica tranquilo(a): novas oportunidades podem aparecer por lá.';
+
+    adPreview.style.display = 'none';
+    summaryBox.style.display = 'none';
+    attachWarn.style.display = 'none';
+    emailActions.style.display = 'none';
+
+    igCard.style.display = 'block';
+    igBtn.href = INSTAGRAM_URL;
+
+    quizMain.style.display = 'none';
+    resultBox.style.display = 'block';
+  }
+
+  function prettySales(v){
+    if(v==='experiencia') return 'Tenho experiência em vendas';
+    if(v==='curso') return 'Já fiz curso/treinamento';
+    if(v==='pouco') return 'Pouca experiência, quero aprender';
+    return v || '-';
+  }
+  function prettyInfo(v){
+    if(v==='basico') return 'Básico';
+    if(v==='intermediario') return 'Intermediário';
+    if(v==='avancado') return 'Avançado';
+    return v || '-';
+  }
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;')
+      .replaceAll("'","&#039;");
+  }
+
+  restartBtn.addEventListener('click', ()=>{
+    currentStepIndex = 0;
+    for(const k in answers) delete answers[k];
+    quizMain.style.display = 'block';
+    resultBox.style.display = 'none';
+    renderStep();
+  });
+
+  // start
+  renderStep();
+</script>
+
+</body>
+</html>
